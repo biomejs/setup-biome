@@ -20,7 +20,7 @@ The following inputs are supported.
     # This input is optional and by default the version will be automatically
     # detected from the project's dependencies. If no version is found in the
     # project's dependencies, the latest version of the Biome CLI will be installed.
-    # Example values: "2.6.8", "latest"
+    # Example values: "2.6.9", "latest"
     version: ""
 
     # The GitHub token to use to authenticate GitHub API requests.
@@ -35,7 +35,7 @@ The following inputs are supported.
 
     # Whether to verify the downloaded Biome CLI against the SHA-256 digest
     # GitHub records for the release asset. Assets uploaded before GitHub
-    # started recording digests (June 2025, e.g. Biome 1.9.4 and earlier) have
+    # started recording digests (June 2025, e.g. Biome 2.6.9 and earlier) have
     # none: for those a warning is logged and the CLI is installed unverified.
     # Set to `false` to skip the verification entirely.
     verify-digest: true
@@ -76,13 +76,13 @@ Setup the latest version of the Biome CLI.
 
 ### Specific version
 
-Install version `2.6.8` of the Biome CLI.
+Install version `2.6.9` of the Biome CLI.
 
 ```yaml
 - name: Setup Biome CLI
   uses: biomejs/setup-biome@v2
   with:
-    version: 2.6.8
+    version: 2.6.9
 
 - name: Run Biome
   run: biome ci
