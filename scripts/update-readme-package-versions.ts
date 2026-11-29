@@ -21,6 +21,9 @@ const getLatestPackageVersion = async (
 
 const VERSION_REGEX = /(\d+\.\d+\.\d+)/g;
 
+// Versions mentioned in the README that must not be bumped.
+const EXCLUDED_VERSIONS = new Set(["1.9.4"]);
+
 const updateReadmePackageVersions = async (
 	packageName: string,
 	readmePath: string,
@@ -29,9 +32,8 @@ const updateReadmePackageVersions = async (
 		const latestVersion = await getLatestPackageVersion(packageName);
 
 		const originalContent = fs.readFileSync(readmePath, "utf8");
-		const updatedContent = originalContent.replace(
-			VERSION_REGEX,
-			latestVersion,
+		const updatedContent = originalContent.replace(VERSION_REGEX, (version) =>
+			EXCLUDED_VERSIONS.has(version) ? version : latestVersion,
 		);
 
 		if (originalContent !== updatedContent) {
