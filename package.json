@@ -42,7 +42,7 @@
 		"@types/node": "24.19.4",
 		"@types/semver": "7.8.0",
 		"esbuild": "0.28.2",
-		"lefthook": "2.3.2",
+		"lefthook": "2.3.3",
 		"typescript": "5.9.3"
 	},
 	"packageManager": "pnpm@12.23.0"
